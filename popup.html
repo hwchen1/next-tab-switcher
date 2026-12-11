@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>Next Tab Switcher</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      width: 272px;
+      padding: 14px;
+      background: #17181f;
+      color: #f4f4f6;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif;
+      font-size: 12.5px;
+      user-select: none;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #ffffff;
+    }
+    .version {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.45);
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 10px;
+      padding: 10px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .row label {
+      color: rgba(244, 244, 248, 0.88);
+    }
+    select {
+      background: rgba(255, 255, 255, 0.09);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 6px;
+      padding: 3px 7px;
+      font-size: 12px;
+      outline: none;
+    }
+    select option {
+      background: #1f2029;
+      color: #ffffff;
+    }
+    .switch {
+      position: relative;
+      width: 34px;
+      height: 19px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.2);
+      cursor: pointer;
+      transition: background 150ms ease;
+      border: none;
+      padding: 0;
+    }
+    .switch::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: #ffffff;
+      transition: transform 150ms ease;
+    }
+    .switch.on {
+      background: #2dd4bf;
+    }
+    .switch.on::after {
+      transform: translateX(15px);
+    }
+    .btn {
+      width: 100%;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid rgba(45, 212, 191, 0.35);
+      background: rgba(45, 212, 191, 0.14);
+      color: #99f6e4;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 120ms ease;
+      margin-bottom: 8px;
+    }
+    .btn:hover {
+      background: rgba(45, 212, 191, 0.24);
+    }
+    .btn-secondary {
+      border-color: rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.06);
+      color: rgba(244, 244, 248, 0.85);
+      margin-bottom: 0;
+    }
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+    .hint {
+      margin-top: 9px;
+      font-size: 11px;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.5);
+    }
+    .kbd {
+      padding: 1px 4px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.1);
+      color: rgba(255, 255, 255, 0.8);
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <span class="title">Next Tab Switcher</span>
+    <span class="version">v1.0</span>
+  </div>
+
+  <div class="card">
+    <div class="row">
+      <label>Ctrl+Tab 快捷键浮窗 (仅快捷键)</label>
+      <button class="switch on" id="hudEnabled" aria-label="HUD Switch"></button>
+    </div>
+    <div class="row">
+      <label>固定标签顺序（不随切换重排）</label>
+      <button class="switch on" id="fixedOrder" aria-label="Fixed Order Switch"></button>
+    </div>
+    <div class="row">
+      <label for="hudPosition">浮窗位置</label>
+      <select id="hudPosition">
+        <option value="center">屏幕中央</option>
+        <option value="top">屏幕顶部</option>
+      </select>
+    </div>
+    <div class="row">
+      <label for="hudDurationMs">松开 / 非 Ctrl 停留</label>
+      <select id="hudDurationMs">
+        <option value="1200">1.2 秒</option>
+        <option value="1800">1.8 秒</option>
+        <option value="2500">2.5 秒</option>
+        <option value="3500">3.5 秒</option>
+      </select>
+    </div>
+  </div>
+
+  <button class="btn" id="btnOpenMru">打开最近标签切换器 (⌥Q)</button>
+  <button class="btn btn-secondary" id="btnShortcuts">自定义快捷键</button>
+
+  <div class="hint">
+    按住 <span class="kbd">Ctrl</span> 按 <span class="kbd">Tab</span> 时浮窗常驻，松开 <span class="kbd">Ctrl</span> 立即隐藏；<br />
+    按住 <span class="kbd">⌥</span> 连按 <span class="kbd">Q</span> 也可在弹窗中轮换。
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
