@@ -5,12 +5,57 @@
   <title>Next Tab Switcher</title>
   <style>
     * { box-sizing: border-box; }
+    :root,
+    body[data-theme="light"] {
+      --bg: #edf2fa;
+      --card-bg: #ffffff;
+      --card-border: rgba(68, 71, 70, 0.14);
+      --text-primary: #1f1f1f;
+      --text-secondary: #444746;
+      --text-muted: #5f6368;
+      --select-bg: #f8fafd;
+      --select-border: rgba(68, 71, 70, 0.18);
+      --select-option-bg: #ffffff;
+      --switch-off: rgba(68, 71, 70, 0.28);
+      --accent: #0b57d0;
+      --btn-bg: rgba(11, 87, 208, 0.12);
+      --btn-hover: rgba(11, 87, 208, 0.20);
+      --btn-border: rgba(11, 87, 208, 0.28);
+      --btn-text: #0b57d0;
+      --btn-sec-bg: rgba(31, 31, 31, 0.05);
+      --btn-sec-hover: rgba(31, 31, 31, 0.10);
+      --btn-sec-border: rgba(68, 71, 70, 0.14);
+      --kbd-bg: rgba(31, 31, 31, 0.08);
+      --kbd-text: #444746;
+    }
+    body[data-theme="dark"] {
+      --bg: #202124;
+      --card-bg: #292a2d;
+      --card-border: rgba(255, 255, 255, 0.10);
+      --text-primary: #e8eaed;
+      --text-secondary: #bdc1c6;
+      --text-muted: #9aa0a6;
+      --select-bg: #35363a;
+      --select-border: rgba(255, 255, 255, 0.14);
+      --select-option-bg: #292a2d;
+      --switch-off: rgba(255, 255, 255, 0.22);
+      --accent: #8ab4f8;
+      --btn-bg: rgba(138, 180, 248, 0.16);
+      --btn-hover: rgba(138, 180, 248, 0.25);
+      --btn-border: rgba(138, 180, 248, 0.34);
+      --btn-text: #a8c7fa;
+      --btn-sec-bg: rgba(255, 255, 255, 0.07);
+      --btn-sec-hover: rgba(255, 255, 255, 0.13);
+      --btn-sec-border: rgba(255, 255, 255, 0.12);
+      --kbd-bg: rgba(255, 255, 255, 0.11);
+      --kbd-text: #e8eaed;
+    }
     body {
       margin: 0;
-      width: 272px;
+      width: 280px;
       padding: 14px;
-      background: #17181f;
-      color: #f4f4f6;
+      background: var(--bg);
+      color: var(--text-primary);
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif;
       font-size: 12.5px;
       user-select: none;
@@ -24,15 +69,15 @@
     .title {
       font-size: 14px;
       font-weight: 600;
-      color: #ffffff;
+      color: var(--text-primary);
     }
     .version {
       font-size: 11px;
-      color: rgba(255, 255, 255, 0.45);
+      color: var(--text-muted);
     }
     .card {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.09);
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
       border-radius: 10px;
       padding: 10px 11px;
       display: flex;
@@ -47,31 +92,32 @@
       gap: 8px;
     }
     .row label {
-      color: rgba(244, 244, 248, 0.88);
+      color: var(--text-secondary);
     }
     select {
-      background: rgba(255, 255, 255, 0.09);
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: var(--select-bg);
+      color: var(--text-primary);
+      border: 1px solid var(--select-border);
       border-radius: 6px;
       padding: 3px 7px;
       font-size: 12px;
       outline: none;
     }
     select option {
-      background: #1f2029;
-      color: #ffffff;
+      background: var(--select-option-bg);
+      color: var(--text-primary);
     }
     .switch {
       position: relative;
       width: 34px;
       height: 19px;
       border-radius: 99px;
-      background: rgba(255, 255, 255, 0.2);
+      background: var(--switch-off);
       cursor: pointer;
       transition: background 150ms ease;
       border: none;
       padding: 0;
+      flex-shrink: 0;
     }
     .switch::after {
       content: "";
@@ -85,7 +131,7 @@
       transition: transform 150ms ease;
     }
     .switch.on {
-      background: #2dd4bf;
+      background: var(--accent);
     }
     .switch.on::after {
       transform: translateX(15px);
@@ -94,9 +140,9 @@
       width: 100%;
       height: 32px;
       border-radius: 8px;
-      border: 1px solid rgba(45, 212, 191, 0.35);
-      background: rgba(45, 212, 191, 0.14);
-      color: #99f6e4;
+      border: 1px solid var(--btn-border);
+      background: var(--btn-bg);
+      color: var(--btn-text);
       font-size: 12.5px;
       font-weight: 500;
       cursor: pointer;
@@ -104,38 +150,46 @@
       margin-bottom: 8px;
     }
     .btn:hover {
-      background: rgba(45, 212, 191, 0.24);
+      background: var(--btn-hover);
     }
     .btn-secondary {
-      border-color: rgba(255, 255, 255, 0.12);
-      background: rgba(255, 255, 255, 0.06);
-      color: rgba(244, 244, 248, 0.85);
+      border-color: var(--btn-sec-border);
+      background: var(--btn-sec-bg);
+      color: var(--text-secondary);
       margin-bottom: 0;
     }
     .btn-secondary:hover {
-      background: rgba(255, 255, 255, 0.12);
+      background: var(--btn-sec-hover);
     }
     .hint {
       margin-top: 9px;
       font-size: 11px;
       line-height: 1.5;
-      color: rgba(255, 255, 255, 0.5);
+      color: var(--text-muted);
     }
     .kbd {
       padding: 1px 4px;
       border-radius: 4px;
-      background: rgba(255, 255, 255, 0.1);
-      color: rgba(255, 255, 255, 0.8);
+      background: var(--kbd-bg);
+      color: var(--kbd-text);
     }
   </style>
 </head>
-<body>
+<body data-theme="light">
   <div class="header">
     <span class="title">Next Tab Switcher</span>
-    <span class="version">v1.0</span>
+    <span class="version">v1.1</span>
   </div>
 
   <div class="card">
+    <div class="row">
+      <label for="theme">外观主题</label>
+      <select id="theme">
+        <option value="auto">跟随系统</option>
+        <option value="light">白天主题</option>
+        <option value="dark">黑夜主题</option>
+      </select>
+    </div>
     <div class="row">
       <label>Ctrl+Tab 快捷键浮窗 (仅快捷键)</label>
       <button class="switch on" id="hudEnabled" aria-label="HUD Switch"></button>

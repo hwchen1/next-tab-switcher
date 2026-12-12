@@ -2,7 +2,8 @@ const DEFAULT_SETTINGS = {
   hudEnabled: true,
   hudDurationMs: 1800,
   hudPosition: "center", // "center" | "top"
-  fixedOrder: true
+  fixedOrder: true,
+  theme: "auto" // "auto" | "light" | "dark"
 };
 
 const TAB_GROUP_ID_NONE = chrome.tabGroups?.TAB_GROUP_ID_NONE ?? -1;
@@ -312,6 +313,14 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
         case "UPDATE_SETTINGS": {
           await chrome.storage.local.set(message.patch || {});
           const settings = await getSettings();
+          const tabs = await chrome.tabs.query({}).catch(() => []);
+          await Promise.all(
+            tabs.map((t) =>
+              t.id !== undefined
+                ? chrome.tabs.sendMessage(t.id, { type: "SETTINGS_CHANGED", settings }).catch(() => {})
+                : Promise.resolve()
+            )
+          );
           sendResponse({ ok: true, settings });
           break;
         }
