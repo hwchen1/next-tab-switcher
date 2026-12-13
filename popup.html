@@ -191,11 +191,15 @@
       </select>
     </div>
     <div class="row">
+      <label>Ctrl+Tab 最近使用来回切 (MRU)</label>
+      <button class="switch on" id="ctrlTabMru" aria-label="Ctrl Tab MRU Switch"></button>
+    </div>
+    <div class="row">
       <label>Ctrl+Tab 快捷键浮窗 (仅快捷键)</label>
       <button class="switch on" id="hudEnabled" aria-label="HUD Switch"></button>
     </div>
     <div class="row">
-      <label>固定标签顺序（不随切换重排）</label>
+      <label>⌥Q 弹窗使用固定标签顺序</label>
       <button class="switch on" id="fixedOrder" aria-label="Fixed Order Switch"></button>
     </div>
     <div class="row">
@@ -220,8 +224,8 @@
   <button class="btn btn-secondary" id="btnShortcuts">自定义快捷键</button>
 
   <div class="hint">
-    按住 <span class="kbd">Ctrl</span> 按 <span class="kbd">Tab</span> 时浮窗常驻，松开 <span class="kbd">Ctrl</span> 立即隐藏；<br />
-    按住 <span class="kbd">⌥</span> 连按 <span class="kbd">Q</span> 也可在弹窗中轮换。
+    开启 MRU 后：单按 <span class="kbd">Ctrl+Tab</span> 切上一个标签，再按一次跳回原标签；<br />
+    按住 <span class="kbd">Ctrl</span> 连按 <span class="kbd">Tab</span> 沿历史往下选，松开即确认。
   </div>
 
   <script src="popup.js"></script>

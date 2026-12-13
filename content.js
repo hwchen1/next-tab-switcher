@@ -737,24 +737,26 @@
     }, hudDuration);
   }
 
-  function showHud(snapshot, holdCtrl = false) {
+  function showHud(snapshot, holdCtrl = false, quickTap = false) {
     if (document.fullscreenElement || mruOpen) return;
-    const { tabs = [], groups = {}, activeTabId, settings = {} } = snapshot || {};
-    if (tabs.length <= 1) return;
+    const { tabs = [], hudTabs = null, hudMode = "fixed", groups = {}, activeTabId, settings = {} } = snapshot || {};
+    const displayTabs = Array.isArray(hudTabs) && hudTabs.length > 0 ? hudTabs : tabs;
+    if (displayTabs.length <= 1) return;
 
-    hudDuration = Number(settings.hudDurationMs) || 1800;
-    hudHoldCtrl = Boolean(holdCtrl || ctrlKeyDownLocal);
+    const baseDuration = Number(settings.hudDurationMs) || 1800;
+    hudDuration = quickTap ? Math.min(baseDuration, 700) : baseDuration;
+    hudHoldCtrl = Boolean(!quickTap && (holdCtrl || ctrlKeyDownLocal));
     applyTheme(settings.theme);
     els.hudWrap.classList.toggle("pos-top", settings.hudPosition === "top");
     els.hudHoldBadge.classList.toggle("visible", hudHoldCtrl);
 
-    const activeIdx = Math.max(0, tabs.findIndex((t) => t.id === activeTabId || t.active));
+    const activeIdx = Math.max(0, displayTabs.findIndex((t) => t.id === activeTabId || t.active));
 
-    // Render ALL tabs as full-width horizontal rows in strictly fixed top-to-bottom order
+    // Render ALL tabs as full-width horizontal rows in frozen top-to-bottom order
     els.hudCards.innerHTML = "";
     let activeRowEl = null;
 
-    tabs.forEach((tab, idx) => {
+    displayTabs.forEach((tab, idx) => {
       const isActive = tab.id === activeTabId || tab.active;
       const row = document.createElement("div");
       row.className = "hud-row" + (isActive ? " active" : "");
@@ -808,8 +810,11 @@
       if (isActive) activeRowEl = row;
     });
 
-    els.hudActiveMeta.textContent = "Ctrl+Tab 向下循环 · Ctrl+Shift+Tab 向上";
-    els.hudCounter.textContent = `${activeIdx + 1} / ${tabs.length}`;
+    els.hudActiveMeta.textContent =
+      hudMode === "mru"
+        ? "最近使用 (MRU) · Ctrl+Tab 往下 · 松开 Ctrl 确认"
+        : "Ctrl+Tab 向下循环 · Ctrl+Shift+Tab 向上";
+    els.hudCounter.textContent = `${activeIdx + 1} / ${displayTabs.length}`;
     hudVisible = true;
     els.hudWrap.classList.add("visible");
 
@@ -1148,7 +1153,9 @@
   chrome.runtime.onMessage.addListener((message) => {
     if (!message || !message.type) return;
     if (message.type === "SHOW_HUD") {
-      showHud(message.data, Boolean(message.holdCtrl));
+      showHud(message.data, Boolean(message.holdCtrl), Boolean(message.quickTap));
+    } else if (message.type === "HIDE_HUD") {
+      if (hudVisible) hideHud(false);
     } else if (message.type === "OPEN_OR_CYCLE_MRU") {
       openOrCycleMru(message.data, message.direction ?? 1, false);
     } else if (message.type === "OPEN_MRU_LOCKED") {

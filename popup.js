@@ -1,4 +1,5 @@
 const themeSelect = document.getElementById("theme");
+const ctrlTabMruBtn = document.getElementById("ctrlTabMru");
 const hudEnabledBtn = document.getElementById("hudEnabled");
 const fixedOrderBtn = document.getElementById("fixedOrder");
 const hudPositionSelect = document.getElementById("hudPosition");
@@ -10,6 +11,7 @@ const darkSchemeQuery = window.matchMedia("(prefers-color-scheme: dark)");
 
 let currentSettings = {
   theme: "auto",
+  ctrlTabMru: true,
   hudEnabled: true,
   fixedOrder: true,
   hudPosition: "center",
@@ -24,6 +26,7 @@ function applyPopupTheme() {
 
 function render() {
   themeSelect.value = currentSettings.theme || "auto";
+  ctrlTabMruBtn.classList.toggle("on", currentSettings.ctrlTabMru !== false);
   hudEnabledBtn.classList.toggle("on", Boolean(currentSettings.hudEnabled));
   fixedOrderBtn.classList.toggle("on", currentSettings.fixedOrder !== false);
   hudPositionSelect.value = currentSettings.hudPosition || "center";
@@ -52,6 +55,10 @@ darkSchemeQuery.addEventListener("change", () => {
 
 themeSelect.addEventListener("change", () => {
   updateSettings({ theme: themeSelect.value });
+});
+
+ctrlTabMruBtn.addEventListener("click", () => {
+  updateSettings({ ctrlTabMru: !(currentSettings.ctrlTabMru !== false) });
 });
 
 hudEnabledBtn.addEventListener("click", () => {
